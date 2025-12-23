@@ -8,6 +8,7 @@ import loginRouter from './routes/loginroutes.js';
 import registerRouter from './routes/registerroutes.js';
 import errorHandling from './middleware/errorHandler.js';
 import salesRouter from './routes/salesRouter.js';
+import reportRouter from './routes/reportRouter.js';
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(express.json());
 app.use("/api",loginRouter);
 app.use("/api",registerRouter);
 app.use("/api",salesRouter);
+app.use("/api",reportRouter);
 
 app.use(errorHandling);
 
