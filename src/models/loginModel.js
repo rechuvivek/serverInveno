@@ -11,6 +11,7 @@ const loginUserService = async (username, password) => {
 
         const user = result.rows[0];
         if (user && await bcrypt.compare(password, user.password)) {
+            // console.log(user)
             return user;
         } else {
             return null;

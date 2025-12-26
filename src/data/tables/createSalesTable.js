@@ -2,12 +2,14 @@ import pool from "../../config/db.js";
 
 const createSalesTable = async () => {
   const queryText = `CREATE TABLE IF NOT EXISTS sales(
-    id SERIAL PRIMARY KEY,
+    saleLog_id SERIAL PRIMARY KEY,
     created_at TIMESTAMP DEFAULT NOW(),
     name VARCHAR(100) NOT NULL,
     quantity DECIMAL(10,2) NOT NULL,
     price DECIMAL(10,2) NOT NULL,
-    total DECIMAL(10,2) GENERATED ALWAYS AS (quantity*price) STORED
+    total DECIMAL(10,2) GENERATED ALWAYS AS (quantity*price) STORED,
+    user_id int not null,
+    CONSTRAINT fk_saleLog_users foreign key (user_id) references users(user_id)
 );`;
 
   try {

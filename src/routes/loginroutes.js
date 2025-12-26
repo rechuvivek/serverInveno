@@ -3,6 +3,6 @@ import { login } from "../controllers/loginController.js";
 
 const loginRouter = express.Router();
 
-loginRouter.get("/login",login);
+loginRouter.post("/login",login);
 
 export default loginRouter;

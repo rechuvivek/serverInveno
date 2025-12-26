@@ -18,14 +18,14 @@ export const saleLogService = async (entries) => {
     const placeholders = [];
 
     entries.forEach((entry, index) => {
-        const i = index * 3;
+        const i = index * 4;
 
-        placeholders.push(`($${i + 1}, $${i + 2}, $${i + 3})`);
+        placeholders.push(`($${i + 1}, $${i + 2}, $${i + 3}, $${i + 4})`);
 
-        values.push(entry.name, entry.quantity, entry.price);
+        values.push(entry.name, entry.quantity, entry.price,entry.user_id);
     });
 
-    const query = `INSERT INTO sales (name, quantity, price) VALUES ${placeholders.join(
+    const query = `INSERT INTO sales (name, quantity, price, user_id) VALUES ${placeholders.join(
         ", "
     )} RETURNING *`;
 

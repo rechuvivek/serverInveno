@@ -1,7 +1,9 @@
 import handleResponse from "../middleware/responseHandler.js";
 
 import {
+  getAllCustomersBillsService,
   getBestSellingFlowerService,
+  getCustomerBillByIdService,
   getMinMaxPricePerFlowerService,
   getmonthlySalesService,
   getQuantitySoldPerFlowerService,
@@ -131,3 +133,24 @@ export const monthlySales = async (req, res, next) => {
     next(err);
   }
 };
+
+export const getAllCustomersBills = async(req,res,next)=>{
+  try{
+    const result = await getAllCustomersBillsService();
+    handleResponse(res,200,"All customers Bills fetched...",result);
+  }
+  catch(err){
+    next(err);
+  }
+}
+
+export const getCustomerBill = async(req,res,next)=>{
+  const user_id = req.params.user_id;
+  try{
+    const result = await getCustomerBillByIdService(user_id);
+    handleResponse(res,200,"Customer bill fetched...",result);
+  }
+  catch(err){
+    next(err);
+  }
+}

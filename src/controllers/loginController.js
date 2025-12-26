@@ -11,7 +11,7 @@ export const login = async (req, res, next) => {
         const user = await loginUserService(username, password);
 
         if (user) {
-            const safeUser = { id: user.id, username: user.username };
+            const safeUser = { user_id: user.user_id, username: user.username, role: user.role };
             handleResponse(res, 200, `User logged in successfully, welcome ${user.username}`, safeUser);
         } else {
             handleResponse(res, 401, "Wrong Username or Password, please check");

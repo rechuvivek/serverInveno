@@ -2,6 +2,8 @@ import express from "express";
 
 import {
   bestSellingFlower,
+  getAllCustomersBills,
+  getCustomerBill,
   minMaxPricePerFlower,
   monthlySales,
   quantitySoldPerFlower,
@@ -28,5 +30,9 @@ reportRouter.get("/bestSellingFlower", bestSellingFlower);
 reportRouter.get("/monthlySales", monthlySales);
 
 reportRouter.get("/yearlySales", yearlySales);
+
+reportRouter.get("/customerBills",getAllCustomersBills);
+
+reportRouter.get("/customerBills/:user_id",getCustomerBill);
 
 export default reportRouter;

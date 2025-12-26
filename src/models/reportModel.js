@@ -6,7 +6,6 @@ export const getWeeklySalesReportService = async () => {
   const result = await pool.query(`SELECT * FROM weekly_sales_report`);
 
   console.log("Fetched weekly report rows:", result.rowCount);
-
   return result.rows;
 };
 
@@ -112,4 +111,18 @@ export const getmonthlySalesService = async () => {
   console.log("Monthly sales fetched successfully...");
 
   return result.rows;
+};
+
+export const getAllCustomersBillsService = async()=>{
+  const result = await pool.query(`select * from customer_credit_view`);
+  console.log("all customers bills fetched...");
+
+  return result.rows;
+};
+
+export const getCustomerBillByIdService = async(user_id)=>{
+  const result = await pool.query(`select * from customer_credit_view where user_id = $1`,[user_id])
+  console.log("customer bill fetched...");
+
+  return result.rows[0];
 };
